@@ -17,7 +17,9 @@
 **No account or API key needed.** From your project root, with [Node.js 22.20+](https://nodejs.org/en/download), run:
 
 ```sh
-npx skills add context-dot-dev/skills --skill context-dev-taste
+npx skills add \
+  context-dot-dev/skills \
+  --skill context-dev-taste
 ```
 
 Pick Claude Code, Codex, Cursor or any other [supported agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) when asked. Then open a new session and name a site you want your page to look like:
