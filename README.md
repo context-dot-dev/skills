@@ -1,10 +1,20 @@
-![Three cobalt glass panels show a web layout, color swatches, and a type specimen.](docs/assets/context-dev-skills.jpg)
+# [![Context.dev Skills](docs/assets/context-dev-skills.png)](https://www.context.dev/)
 
-# Context.dev Skills
+<p align="center">
+  Give your coding agent taste from real websites.
+</p>
 
-Give your coding agent a real website to design from. Context.dev Taste helps it capture a page’s typography, colors, and component styles in a `DESIGN.md`.
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#what-your-agent-gets">What it does</a> ·
+  <a href="#more-prompts">Prompts</a> ·
+  <a href="skills/context-dev-taste/SKILL.md">Skill source</a> ·
+  <a href="https://docs.context.dev/">Docs</a>
+</p>
 
-## Install
+## Quickstart
+
+**No account or API key needed.** From your project root, with [Node.js 22.20+](https://nodejs.org/en/download), run:
 
 ```sh
 npx skills add \
@@ -12,18 +22,51 @@ npx skills add \
   --skill context-dev-taste
 ```
 
-If prompted, choose Claude Code, Codex, Cursor, or another [supported agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+Pick Claude Code, Codex, Cursor or any other [supported agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) when asked. Then open a new session and name a site you want your page to look like:
 
-![Terminal demo showing the skill installed for Codex.](docs/assets/taste-install.gif)
+> Build a landing page for Fieldnotes, a fictional note-taking app for field researchers. Put everything in one file, index.html. Match the visual design of https://www.context.dev as closely as you can: typography, colors, spacing, buttons and overall feel.
 
-For brand and styleguide extraction, [get a Context.dev API key](https://www.context.dev/dashboard/api-keys) and set `CONTEXT_DEV_API_KEY` in the environment where your agent runs.
+![The context.dev homepage wipes over to the Fieldnotes page Claude Code built from it, with the same type, buttons, dotted grid and blue product frame.](docs/assets/taste-demo.gif)
 
-## Try it
+<sub>Real output from Claude Code with Taste installed and no API key. Before writing any CSS, the agent read the homepage's rendered HTML and stylesheets to get the exact fonts, colors and spacing.</sub>
 
-> Use the Context.dev Taste skill to study https://www.context.dev. Save the page’s typography, colors, spacing, and button styles in `DESIGN.md`. Cite the reference page and flag anything you couldn’t verify.
+## What your agent gets
+
+Taste teaches your agent to study a site the way a designer would, then write down what it found in a `DESIGN.md` it can build from and check its work against.
+
+| Your agent can get | Through | Needs a key |
+| --- | --- | :---: |
+| Rendered HTML, class names and inline SVG icons | Scrape | No |
+| Fonts, colors, spacing, shadows, logos and ready-to-paste button and card CSS | Brand | Yes |
+| Full-page, mobile and single-element screenshots | Scrape | Yes |
+| Raw stylesheets and every image on a page | Scrape | Yes |
+| Reference sites when all you have is a vibe, like "companies similar to linear.app" | Company Search | Yes |
+
+When it builds a page, the agent extracts the brand and a full-page screenshot together, records only the values it verified, and compares its own desktop and mobile screenshots against the reference before it hands off.
+
+## More prompts
+
+| I want to… | Ask your agent to… |
+| --- | --- |
+| Document a site's design | Capture the homepage of `stripe.com` on desktop and mobile, then write a `DESIGN.md` with its type scale, colors, spacing and component styles. |
+| Copy one component | Grab the primary button on `linear.app/pricing` and give me its CSS, with the screenshot you took it from. |
+| Find a direction | Find three sites similar to `vercel.com`, compare their homepages for typography and density, and recommend one for our docs. |
+| Check your own work | Compare the page you just built with `context.dev` on desktop and mobile, and fix every spot where the spacing or type drifts. |
+
+## Get an API key
+
+Rendered HTML works without an account. For screenshots, brand styleguides and everything else, [get a free API key](https://www.context.dev/dashboard/api-keys) with 1,000 credits a month and make it available to your agent:
+
+```sh
+export CONTEXT_DEV_API_KEY=your_key
+```
+
+If you'd rather connect over MCP, add `https://mcp.context.dev/mcp` to your agent and sign in with OAuth.
 
 ## Available skills
 
-- [Context.dev Taste](skills/context-dev-taste/SKILL.md) captures page and element screenshots, inspects CSS and brand assets, and helps your agent find design references.
+| Skill | What it does |
+| --- | --- |
+| [`context-dev-taste`](skills/context-dev-taste/SKILL.md) | Extracts screenshots, CSS, fonts, colors and logos from any public site, finds similar reference brands, and writes a structured `DESIGN.md`. |
 
-Explore the [Context.dev CLI](https://github.com/context-dot-dev/context-dev-cli) for terminal workflows or the [API docs](https://docs.context.dev/) for direct integration.
+For the same data from your terminal or scripts, try the [Context.dev CLI](https://github.com/context-dot-dev/context-dev-cli).
